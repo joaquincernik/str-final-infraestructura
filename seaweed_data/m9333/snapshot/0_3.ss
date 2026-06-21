@@ -1,0 +1,2 @@
+8781a4a2
+{"lastIndex":3,"lastTerm":0,"peers":[{"name":"172.20.0.7:9333.19333","connectionString":"172.20.0.7:19333"}],"state":"eyJtYXhWb2x1bWVJZCI6MCwidG9wb2xvZ3lJZCI6ImZiOGQzNzMxLWE4ZWQtNDlkMS1hZWI5LWJkZDJjYTc5NTZhNyJ9","path":"/data/m9333/snapshot/0_3.ss"}

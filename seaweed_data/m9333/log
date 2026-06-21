@@ -1,0 +1,29 @@
+      56
+	raft:join"G{"name":"172.20.0.7:9333.19333","connectionString":"172.20.0.7:19333"}
+      33
+MaxVolumeId""{"maxVolumeId":0,"topologyId":""}
+      57
+MaxVolumeId"F{"maxVolumeId":0,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+       c
+raft:nop       e
+raft:nop      59
+MaxVolumeId"F{"maxVolumeId":0,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+       e
+raft:nop      59
+MaxVolumeId"F{"maxVolumeId":0,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+       e
+	raft:nop      59
+
+MaxVolumeId"F{"maxVolumeId":0,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+      59
+MaxVolumeId"F{"maxVolumeId":1,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+      59
+MaxVolumeId"F{"maxVolumeId":2,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+      59
+MaxVolumeId"F{"maxVolumeId":3,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+      59
+MaxVolumeId"F{"maxVolumeId":4,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+      59
+MaxVolumeId"F{"maxVolumeId":5,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}
+      59
+MaxVolumeId"F{"maxVolumeId":6,"topologyId":"fb8d3731-a8ed-49d1-aeb9-bdd2ca7956a7"}

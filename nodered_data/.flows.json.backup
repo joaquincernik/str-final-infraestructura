@@ -59,7 +59,7 @@
         "id": "4d2b797f1a99d255",
         "type": "tab",
         "label": "Face recognition",
-        "disabled": false,
+        "disabled": true,
         "info": "",
         "env": []
     },
@@ -67,7 +67,7 @@
         "id": "1b02021741d115ea",
         "type": "tab",
         "label": "Flujo 1",
-        "disabled": false,
+        "disabled": true,
         "info": "",
         "env": []
     },
@@ -75,6 +75,22 @@
         "id": "8d29c5cebb56dbf8",
         "type": "tab",
         "label": "OBTENER FOTO",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "39800f19c13092a6",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6f1084527e070596",
+        "type": "tab",
+        "label": "Flujo STR config Mqtt",
         "disabled": false,
         "info": "",
         "env": []
@@ -430,8 +446,8 @@
             "4eba8520a7f5411b",
             "7f754d2a48c28b60"
         ],
-        "x": 174,
-        "y": 1119,
+        "x": 114,
+        "y": 639,
         "w": 1392,
         "h": 422
     },
@@ -472,8 +488,8 @@
     {
         "id": "3bdabe9eb9d7a7f5",
         "type": "mqtt-broker",
-        "name": "",
-        "broker": "mqtt_soa2026",
+        "name": "mqtt_str",
+        "broker": "mosquitto",
         "port": 1883,
         "clientid": "",
         "autoConnect": true,
@@ -668,6 +684,126 @@
         "useselfsignedcertificate": false,
         "sslterminated": false,
         "verboselogging": false
+    },
+    {
+        "id": "48d2be0e4ae4193d",
+        "type": "MySQLdatabase",
+        "name": "STRMqttPuertas",
+        "host": "mysql",
+        "port": "3306",
+        "db": "apertura_puerta",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "6867761c485ad188",
+        "type": "telegram bot",
+        "botname": "PuertaSTR",
+        "usernames": "",
+        "chatids": "5875939851",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "45e56de848296e0a",
+        "type": "mqtt-broker",
+        "name": "mqtt-Alertas",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "1db63571c32f17e0",
+        "type": "telegram bot",
+        "botname": "AlertaSTR",
+        "usernames": "",
+        "chatids": "5875939851",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "503c669a8bc9e8e8",
+        "type": "MySQLdatabase",
+        "name": "STRAlertas",
+        "host": "mysql",
+        "port": "3306",
+        "db": "iot_energia",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "0b132eb50f5ebea4",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxSTR",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
     },
     {
         "id": "537e2c04b89e5d12",
@@ -5624,8 +5760,8 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 310,
-        "y": 1260,
+        "x": 250,
+        "y": 780,
         "wires": [
             [
                 "8edc5b14b398c65a"
@@ -5645,8 +5781,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 560,
-        "y": 1260,
+        "x": 500,
+        "y": 780,
         "wires": [
             [
                 "8be6fbe571da7353"
@@ -5660,8 +5796,8 @@
         "g": "e8687869c6ccace0",
         "mydb": "094c7d355a93548d",
         "name": "",
-        "x": 810,
-        "y": 1400,
+        "x": 750,
+        "y": 920,
         "wires": [
             [
                 "6b40f4f3ce4a40dd",
@@ -5682,8 +5818,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1060,
-        "y": 1260,
+        "x": 1000,
+        "y": 780,
         "wires": [
             [
                 "f7c66dcc871f0541",
@@ -5708,8 +5844,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 1270,
-        "y": 1260,
+        "x": 1210,
+        "y": 780,
         "wires": [
             [
                 "d7229d43ee108a95",
@@ -5728,8 +5864,8 @@
         "upload": true,
         "skipBodyParsing": false,
         "swaggerDoc": "",
-        "x": 290,
-        "y": 1400,
+        "x": 230,
+        "y": 920,
         "wires": [
             [
                 "93174e68a8161c60"
@@ -5749,8 +5885,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 510,
-        "y": 1400,
+        "x": 450,
+        "y": 920,
         "wires": [
             [
                 "8be6fbe571da7353",
@@ -5771,8 +5907,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1100,
-        "y": 1400,
+        "x": 1040,
+        "y": 920,
         "wires": [
             [
                 "fb945063e6443016",
@@ -5793,8 +5929,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1300,
-        "y": 1400,
+        "x": 1240,
+        "y": 920,
         "wires": []
     },
     {
@@ -5805,8 +5941,8 @@
         "name": "",
         "statusCode": "",
         "headers": {},
-        "x": 1310,
-        "y": 1340,
+        "x": 1250,
+        "y": 860,
         "wires": []
     },
     {
@@ -5822,8 +5958,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 1500,
+        "x": 580,
+        "y": 1020,
         "wires": []
     },
     {
@@ -5836,8 +5972,8 @@
         "data": "payload",
         "dataType": "msg",
         "active": true,
-        "x": 1470,
-        "y": 1260,
+        "x": 1410,
+        "y": 780,
         "wires": [
             []
         ]
@@ -5848,8 +5984,8 @@
         "z": "1b02021741d115ea",
         "name": "",
         "info": "# Servicio de Busqueda de Imagen\n## Segun Latitud y longitud\nLo que se hace en este momento es generar una consulta utilizando latitud y longitud\nminima y maxima, haciendo una busqueda de todas las imagenes que cumplan con este criterio\nen la base de datos.  ",
-        "x": 120,
-        "y": 1200,
+        "x": 60,
+        "y": 720,
         "wires": []
     },
     {
@@ -5865,8 +6001,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1380,
-        "y": 1160,
+        "x": 1320,
+        "y": 680,
         "wires": []
     },
     {
@@ -5882,8 +6018,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1180,
-        "y": 1160,
+        "x": 1120,
+        "y": 680,
         "wires": []
     },
     {
@@ -6428,5 +6564,1164 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "76b2c74b16a89483",
+        "type": "http in",
+        "z": "39800f19c13092a6",
+        "name": "/foto",
+        "url": "/foto",
+        "method": "post",
+        "upload": true,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 210,
+        "y": 140,
+        "wires": [
+            [
+                "40a372fa29f0c592",
+                "8fc53a50a7ad3037"
+            ]
+        ]
+    },
+    {
+        "id": "40a372fa29f0c592",
+        "type": "function",
+        "z": "39800f19c13092a6",
+        "name": "frameId y generacion ",
+        "func": "// Validar que realmente haya llegado un archivo para evitar errores en el flujo\nif (msg.req.files && msg.req.files.length > 0) {\n\n    // Obtenemos el primer archivo del arreglo\n    const archivo = msg.req.files[0];\n\n    // El nodo Image Viewer necesita el Buffer binario directamente en msg.payload\n    msg.foto = archivo.buffer;\n\n    // Opcional: guardamos metadatos por si los necesitas después\n    msg.filename = archivo.originalname;\n    msg.contentType = archivo.mimetype;\n    msg.statusCode = 200\n    msg.payload = \"Foto recibida\"\n    return msg;\n} else {\n    node.warn(\"No se recibió ningún archivo en la petición HTTP\");\n    return null; // Detiene el flujo si no hay archivo\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 140,
+        "wires": [
+            [
+                "3497a52d2a01c63d",
+                "66394814649dca32"
+            ]
+        ]
+    },
+    {
+        "id": "3497a52d2a01c63d",
+        "type": "image viewer",
+        "z": "39800f19c13092a6",
+        "name": "",
+        "width": 160,
+        "data": "foto",
+        "dataType": "msg",
+        "active": true,
+        "x": 610,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "56528342d08c03b4",
+        "type": "http response",
+        "z": "39800f19c13092a6",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1310,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c9c5374006c845da",
+        "type": "http request",
+        "z": "39800f19c13092a6",
+        "name": "",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 890,
+        "y": 140,
+        "wires": [
+            [
+                "631bf1328b554910",
+                "ca2af71debf3af31"
+            ]
+        ]
+    },
+    {
+        "id": "66394814649dca32",
+        "type": "change",
+        "z": "39800f19c13092a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "foto",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "method",
+                "pt": "msg",
+                "to": "PUT",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "url",
+                "pt": "msg",
+                "to": "http://seaweedfs:8888/camara1/latest.jpg",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 680,
+        "y": 140,
+        "wires": [
+            [
+                "c9c5374006c845da"
+            ]
+        ]
+    },
+    {
+        "id": "631bf1328b554910",
+        "type": "change",
+        "z": "39800f19c13092a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"Foto recibida\"",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "statusCode",
+                "pt": "msg",
+                "to": "200",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1100,
+        "y": 140,
+        "wires": [
+            [
+                "56528342d08c03b4"
+            ]
+        ]
+    },
+    {
+        "id": "ca2af71debf3af31",
+        "type": "debug",
+        "z": "39800f19c13092a6",
+        "name": "debug 27",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1030,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "8fc53a50a7ad3037",
+        "type": "debug",
+        "z": "39800f19c13092a6",
+        "name": "debug 29",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 290,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "e2abf7c79cee869b",
+        "type": "mqtt in",
+        "z": "6f1084527e070596",
+        "name": "",
+        "topic": "estado-puerta",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "3bdabe9eb9d7a7f5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 390,
+        "y": 200,
+        "wires": [
+            [
+                "494b556095a14979",
+                "6341faac66ad105d",
+                "5bc867a4e7368ff4"
+            ]
+        ]
+    },
+    {
+        "id": "f22fbf893e411588",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "d1a05677c139e1c0",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "6867761c485ad188",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 930,
+        "y": 340,
+        "wires": [
+            [
+                "da0ade54c13b4b03"
+            ]
+        ]
+    },
+    {
+        "id": "494b556095a14979",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 10",
+        "func": "let fecha = new Date().toLocaleString('es-AR');\n\nlet icono = \"\";\nlet descripcion = \"\";\n\nif (msg.payload === \"ABIERTA\") {\n    icono = \"🚨\";\n    descripcion = \"Se detectó una apertura de la puerta.\";\n}\nelse if (msg.payload === \"CERRADA\") {\n    icono = \"ℹ️\";\n    descripcion = \"La puerta ha sido cerrada correctamente.\";\n}\nelse {\n    return null;\n}\n\nmsg.payload = {\n    chatId: 5875939851,\n    type: \"message\",\n    content:\n`${icono} SISTEMA DE MONITOREO\n\n🚪 Estado: ${msg.payload}\n🕒 Fecha y hora: ${fecha}\n\n${descripcion}`\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 340,
+        "wires": [
+            [
+                "d1a05677c139e1c0",
+                "c62173640cdb42c7"
+            ]
+        ]
+    },
+    {
+        "id": "c62173640cdb42c7",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 11",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "da0ade54c13b4b03",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 13",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "0f04d723c433d053",
+        "type": "telegram receiver",
+        "z": "6f1084527e070596",
+        "name": "Comandos",
+        "bot": "6867761c485ad188",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 360,
+        "y": 900,
+        "wires": [
+            [
+                "4eb0addd52d68778",
+                "7ed010884b58a079",
+                "c678835253261cd4",
+                "f7c6210388dda0ed",
+                "fd9d2f8e7ba776f5"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "4eb0addd52d68778",
+        "type": "switch",
+        "z": "6f1084527e070596",
+        "name": "/ultimo",
+        "property": "payload.content",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "/ultimo",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 630,
+        "y": 680,
+        "wires": [
+            [
+                "c091a5d31793a7fd"
+            ]
+        ]
+    },
+    {
+        "id": "c091a5d31793a7fd",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 11",
+        "func": "msg.chatId = msg.payload.chatId;\n\n/*msg.topic = `\nSELECT *\nFROM estado_puerta\nORDER BY fecha_hora DESC\nLIMIT 1\n`;*/\n\nmsg.query = `\n  from(bucket: \"domotica\")\n    |> range(start: -7d) // Busca en los últimos 7 días (ajústalo si quieres)\n    |> filter(fn: (r) => r._measurement == \"estado_puerta\" and r._field == \"estado\")\n    |> last() // Esto reemplaza al ORDER BY DESC + LIMIT 1\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 680,
+        "wires": [
+            [
+                "7b9394da1c4cdb43"
+            ]
+        ]
+    },
+    {
+        "id": "8e884ea4a177847f",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 12",
+        "func": "const evento = msg.payload[0];\n\nconst fecha = new Date(evento._time);\n\nconst fechaFormateada = fecha.toLocaleString('es-AR', {\n    day: '2-digit',\n    month: '2-digit',\n    year: 'numeric',\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit'\n});\n\nmsg.payload = {\n    chatId: msg.chatId,\n    type: \"message\",\n    content:\n`📋 Último evento registrado\n\n🚪 Estado: ${evento._value}\n🕒 Fecha y hora: ${fechaFormateada}`\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1330,
+        "y": 680,
+        "wires": [
+            [
+                "5f221af118524aca",
+                "77f0ae0ebc9e16e9"
+            ]
+        ]
+    },
+    {
+        "id": "5f221af118524aca",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "6867761c485ad188",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1550,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "77f0ae0ebc9e16e9",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 14",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1520,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "7ed010884b58a079",
+        "type": "switch",
+        "z": "6f1084527e070596",
+        "name": "/hoy",
+        "property": "payload.content",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "/hoy",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 630,
+        "y": 800,
+        "wires": [
+            [
+                "428bc9028bec12ed"
+            ]
+        ]
+    },
+    {
+        "id": "428bc9028bec12ed",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 14",
+        "func": "msg.chatId = msg.payload.chatId;\n\nmsg.fechaSolicitada = new Date().toLocaleDateString('es-AR');\n/*\nmsg.topic = `\nSELECT estado, fecha_hora\nFROM estado_puerta\nWHERE DATE(fecha_hora) = CURDATE()\nORDER BY fecha_hora ASC\n`;\n*/\nmsg.query = `\n  import \"experimental\"\n  \n  from(bucket: \"domotica\")\n    |> range(start: experimental.addDuration(d: -3h, to: today())) // Ajuste de zona horaria de Argentina (UTC-3)\n    |> filter(fn: (r) => r._measurement == \"estado_puerta\" and r._field == \"estado\")\n    |> sort(columns: [\"_time\"], desc: false) // Orden cronológico ASC (del más viejo al más nuevo)\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 800,
+        "wires": [
+            [
+                "30a3f1e44c4ae1b5"
+            ]
+        ]
+    },
+    {
+        "id": "b82fda00709a2d48",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 16",
+        "func": "if (!msg.payload || msg.payload.length === 0) {\n\n    msg.payload = {\n        chatId: msg.chatId,\n        type: \"message\",\n        content: \"📅 No hay eventos registrados hoy.\"\n    };\n\n    return msg;\n}\n\nlet aperturas = 0;\nlet cierres = 0;\n\nconst fechaHoy = new Date().toLocaleDateString('es-AR');\n\nlet texto = `📅 Eventos de hoy (${fechaHoy})\\n\\n`;\n\nfor (const evento of msg.payload) {\n\n    const fecha = new Date(evento._time);\n\n    const hora = fecha.toLocaleTimeString('es-AR', {\n        hour: '2-digit',\n        minute: '2-digit',\n        second: '2-digit'\n    });\n\n    if (evento._value === \"ABIERTA\") {\n        aperturas++;\n        texto += `🚪 ${hora} - ABIERTA\\n`;\n    } else {\n        cierres++;\n        texto += `🔒 ${hora} - CERRADA\\n`;\n    }\n}\n\ntexto += `\\n📊 Resumen\\n`;\ntexto += `🚪 Aperturas: ${aperturas}\\n`;\ntexto += `🔒 Cierres: ${cierres}\\n\\n`;\ntexto += `📈 Total: ${msg.payload.length} eventos`;\n\nmsg.payload = {\n    chatId: msg.chatId,\n    type: \"message\",\n    content: texto\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1330,
+        "y": 800,
+        "wires": [
+            [
+                "6d0eb6e3894aea5f"
+            ]
+        ]
+    },
+    {
+        "id": "6d0eb6e3894aea5f",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "6867761c485ad188",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1550,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c678835253261cd4",
+        "type": "switch",
+        "z": "6f1084527e070596",
+        "name": "/ultimos",
+        "property": "payload.content",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^\\/ultimos\\s+\\d+$",
+                "vt": "str",
+                "case": false
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 640,
+        "y": 900,
+        "wires": [
+            [
+                "d8c5222cf0fbfbf4"
+            ]
+        ]
+    },
+    {
+        "id": "d8c5222cf0fbfbf4",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 17",
+        "func": "msg.chatId = msg.payload.chatId;\n\nconst comando = msg.payload.content;\n\n\nconst match = comando.match(/^\\/ultimos\\s+(\\d+)$/);\n\nif (!match) {\n    return null;\n}\n\nconst cantidad = parseInt(match[1]);\n\n\nif (cantidad < 1 || cantidad > 50) {\n\n    msg.payload = {\n        chatId: msg.chatId,\n        type: \"message\",\n        content: \"❌ La cantidad debe estar entre 1 y 50.\"\n    };\n\n    return msg;\n}\n\nmsg.cantidad = cantidad;\n\n/*\nmsg.topic = `\nSELECT estado, fecha_hora\nFROM estado_puerta\nORDER BY fecha_hora DESC\nLIMIT ${cantidad}\n`;\n*/\n\nmsg.query = `\n  from(bucket: \"domotica\")\n    |> range(start: -30d) // Busca en los últimos 30 días (ajústalo si necesitas más)\n    |> filter(fn: (r) => r._measurement == \"estado_puerta\" and r._field == \"estado\")\n    |> sort(columns: [\"_time\"], desc: true) // Ordena del más nuevo al más viejo\n    |> limit(n: ${cantidad}) // Trae solo la cantidad solicitada\n`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 900,
+        "wires": [
+            [
+                "a357bef5ca7ef6f4"
+            ]
+        ]
+    },
+    {
+        "id": "102818e12dc1970f",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 18",
+        "func": "if (!msg.payload || msg.payload.length === 0) {\n\n    msg.payload = {\n        chatId: msg.chatId,\n        type: \"message\",\n        content: \"❌ No hay eventos registrados.\"\n    };\n\n    return msg;\n}\n\nlet texto = `📋 ÚLTIMOS ${msg.cantidad} EVENTOS\\n\\n`;\n\nfor (const evento of msg.payload) {\n\n    const fecha = new Date(evento._time);\n\n    const fechaFormateada = fecha.toLocaleString('es-AR', {\n        day: '2-digit',\n        month: '2-digit',\n        hour: '2-digit',\n        minute: '2-digit',\n        second: '2-digit'\n    });\n\n    const icono = evento._value === \"ABIERTA\"\n        ? \"🚪\"\n        : \"🔒\";\n\n    texto += `${icono} ${fechaFormateada} - ${evento._value}\\n`;\n}\n\ntexto += `\\n📊 Total mostrado: ${msg.payload.length} eventos`;\n\nmsg.payload = {\n    chatId: msg.chatId,\n    type: \"message\",\n    content: texto\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1330,
+        "y": 900,
+        "wires": [
+            [
+                "ca1a3039e4161032"
+            ]
+        ]
+    },
+    {
+        "id": "ca1a3039e4161032",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "6867761c485ad188",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1550,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e28f6d84bcaf9d9c",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 19",
+        "func": "let aperturas = 0;\nlet cierres = 0;\n\nlet texto = `📅 Eventos del ${msg.fechaSolicitada}\\n\\n`;\n\nif (!msg.payload || msg.payload.length === 0) {\n    msg.payload = {\n        chatId: msg.chatId,\n        type: \"message\",\n        content: `📅 No se encontraron eventos para ${msg.fechaSolicitada}`\n    };\n\n    return msg;\n}\n\n\nfor (const evento of msg.payload) {\n\n    const fecha = new Date(evento._time);\n\n    const hora = fecha.toLocaleTimeString('es-AR', {\n        hour: '2-digit',\n        minute: '2-digit',\n        second: '2-digit'\n    });\n\n    if (evento._value === \"ABIERTA\") {\n        aperturas++;\n        texto += `🚪 ${hora} - ABIERTA\\n`;\n    } else {\n        cierres++;\n        texto += `🔒 ${hora} - CERRADA\\n`;\n    }\n}\n\ntexto += `\\n📊 Resumen\\n`;\ntexto += `🚪 Aperturas: ${aperturas}\\n`;\ntexto += `🔒 Cierres: ${cierres}\\n\\n`;\ntexto += `📈 Total: ${msg.payload.length} eventos`;\n\nmsg.payload = {\n    chatId: msg.chatId,\n    type: \"message\",\n    content: texto\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1330,
+        "y": 1000,
+        "wires": [
+            [
+                "6bcd7ea630e5cbef"
+            ]
+        ]
+    },
+    {
+        "id": "6bcd7ea630e5cbef",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "6867761c485ad188",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1550,
+        "y": 1000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f7c6210388dda0ed",
+        "type": "switch",
+        "z": "6f1084527e070596",
+        "name": "/fecha",
+        "property": "payload.content",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^\\/fecha\\s+\\d{4}-\\d{2}-\\d{2}$",
+                "vt": "str",
+                "case": false
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 630,
+        "y": 1000,
+        "wires": [
+            [
+                "2afb4e1560811dce"
+            ]
+        ]
+    },
+    {
+        "id": "2afb4e1560811dce",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 20",
+        "func": "msg.chatId = msg.payload.chatId;\n\nconst comando = msg.payload.content;\n\n// Extrae la fecha\nconst fecha = comando.split(\" \")[1];\n\nmsg.fechaSolicitada = fecha;\n\n/*\nmsg.topic = `\nSELECT estado, fecha_hora\nFROM estado_puerta\nWHERE DATE(fecha_hora) = '${fecha}'\nORDER BY fecha_hora ASC\n`;\n*/\n\nconst startQuery = `${fecha}T00:00:00-03:00`;\n\nmsg.query = `\n  import \"date\"\n  \n  from(bucket: \"domotica\")\n    |> range(start: time(v: \"${startQuery}\"), stop: date.add(d: 1d, to: time(v: \"${startQuery}\")))\n    |> filter(fn: (r) => r._measurement == \"estado_puerta\" and r._field == \"estado\")\n    |> sort(columns: [\"_time\"], desc: false)\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 1000,
+        "wires": [
+            [
+                "422e1430c4ca3eb5"
+            ]
+        ]
+    },
+    {
+        "id": "fd9d2f8e7ba776f5",
+        "type": "switch",
+        "z": "6f1084527e070596",
+        "name": "/help",
+        "property": "payload.content",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "/help",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 630,
+        "y": 1120,
+        "wires": [
+            [
+                "68a855edcdb85562"
+            ]
+        ]
+    },
+    {
+        "id": "68a855edcdb85562",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 21",
+        "func": "msg.payload = {\n    chatId: msg.payload.chatId,\n    type: \"message\",\n    content:\n`🤖 COMANDOS DISPONIBLES\n\n📊 /hoy\nMuestra el resumen de eventos del día actual.\n\n📋 /ultimo\nMuestra el último evento registrado.\n\n📜 /ultimos N\nMuestra los N eventos más recientes.\n\nEjemplos:\n• /ultimos 5\n• /ultimos 10\n\n📅 /fecha YYYY-MM-DD\nConsulta los eventos de una fecha específica.\n\nEjemplo:\n• /fecha 2026-06-16\n\nℹ️ /help\nMuestra esta ayuda.`\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 1120,
+        "wires": [
+            [
+                "3c037fa3bcbb9f7d"
+            ]
+        ]
+    },
+    {
+        "id": "3c037fa3bcbb9f7d",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "6867761c485ad188",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1550,
+        "y": 1120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6341faac66ad105d",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 18",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 470,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "34f06f6c27de35ad",
+        "type": "mqtt in",
+        "z": "6f1084527e070596",
+        "name": "",
+        "topic": "tension",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "3bdabe9eb9d7a7f5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 390,
+        "y": 1280,
+        "wires": [
+            [
+                "65570af2475d6ad1",
+                "189bc993a0a308d2",
+                "e1fe26fe6c220809"
+            ]
+        ]
+    },
+    {
+        "id": "2fed1b4776024a1c",
+        "type": "telegram sender",
+        "z": "6f1084527e070596",
+        "name": "",
+        "bot": "1db63571c32f17e0",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1110,
+        "y": 1460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "15b7af583bf99ca3",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 23",
+        "func": "let datos = msg.payload;\n\n// Hacemos que los emojis cambien según qué tipo de alerta es\nlet icono = datos.tipo === \"SOBRETENSIÓN\" ? \"📈 🔥\" : \"📉 ⚠️\";\nlet alertaVisual = datos.tipo === \"SOBRETENSIÓN\" ? \"🔴\" : \"🔵\";\n\n// Armamos el mensaje con formato HTML (fachero)\nlet textoFachero = `\n<b>${alertaVisual} ¡ALERTA DE RED ELÉCTRICA! ${alertaVisual}</b>\n<i>Sistema de Monitoreo IoT</i>\n➖➖➖➖➖➖➖➖➖➖➖➖\n⚡ <b>Evento:</b> <code>${datos.tipo}</code> ${icono}\n🔌 <b>Tensión:</b> <b>${datos.tension} V</b>\n⏱️ <b>Hora:</b> <code>${datos.fecha}</code>\n➖➖➖➖➖➖➖➖➖➖➖➖\n🚨 <i>El registro se ha guardado en la base de datos.</i>\n#AlertaTension #ESP32\n`;\n\n\nmsg.payload = {\n    chatId: 5875939851, \n    type: 'message',\n    content: textoFachero,\n    options: {\n        parse_mode: \"HTML\" \n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 1380,
+        "wires": [
+            [
+                "2fed1b4776024a1c"
+            ]
+        ]
+    },
+    {
+        "id": "65570af2475d6ad1",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 22",
+        "func": "// CONFIGURACIÓN DE UMBRALES\nconst UMBRAL_ALTO = 242.0;\nconst UMBRAL_BAJO = 0.03;\nconst LECTURAS_REQUERIDAS = 3; \nconst TIEMPO_COOLDOWN = 10000; \n\n// Recuperamos variables guardadas en la memoria del nodo\nlet contadorPersistencia = context.get('contadorPersistencia') || 0;\nlet tiempoUltimaAlerta = context.get('tiempoUltimaAlerta') || 0;\n\n// El valor que llega por MQTT\nlet voltaje = parseFloat(msg.payload);\nlet tiempoActual = Date.now();\n\n// Validamos si es un número correcto\nif (isNaN(voltaje)) return null; \n\n// EVALUAR UMBLALES\nif (voltaje > UMBRAL_ALTO || voltaje < UMBRAL_BAJO) {\n    contadorPersistencia++;\n} else {\n    contadorPersistencia = 0;\n}\n\n// Guardamos el estado del contador para la próxima lectura\ncontext.set('contadorPersistencia', contadorPersistencia);\n\n// VERIFICAR SI PASA EL FILTRO \nif (contadorPersistencia >= LECTURAS_REQUERIDAS) {\n    \n    if ((tiempoActual - tiempoUltimaAlerta) > TIEMPO_COOLDOWN) {\n        \n        context.set('tiempoUltimaAlerta', tiempoActual);\n        context.set('contadorPersistencia', 0); \n        \n        let tipoAlerta = (voltaje > UMBRAL_ALTO) ? \"SOBRETENSIÓN\" : \"SUBTENSIÓN\";\n        let fechaFormateada = new Date(tiempoActual).toLocaleString(\"es-AR\"); // Fecha y hora local\n        \n        // Creamos un objeto limpio con los datos para la BD y Telegram\n        msg.payload = {\n            fecha: fechaFormateada,\n            timestamp: tiempoActual,\n            tipo: tipoAlerta,\n            tension: voltaje\n        };\n        \n        return msg; // El mensaje continúa el flujo hacia la BD y Telegram\n    }\n}\n\n// Si no cumple las condiciones, el mensaje se frena acá (retorna null)\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 1380,
+        "wires": [
+            [
+                "15b7af583bf99ca3"
+            ]
+        ]
+    },
+    {
+        "id": "189bc993a0a308d2",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 23",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "e1fe26fe6c220809",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 24",
+        "func": "// Tomamos los datos que fabricó tu función anterior en msg.payload\n// El msg.payload acá es el string/número directo que viene del MQTT (ej: \"220.5\")\nlet voltaje = parseFloat(msg.payload);\n\n// Validamos por seguridad que sea un número válido antes de mandarlo a InfluxDB\nif (isNaN(voltaje)) return null;\n// Armamos la estructura exacta que pide InfluxDB\n\nmsg.measurement = \"alertas_electricas\";\n\nmsg.payload = {\n    tipo_variable: \"tension\",\n    valor: voltaje\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 1280,
+        "wires": [
+            [
+                "68f0dbd56e5bc737",
+                "462bac65916713e1"
+            ]
+        ]
+    },
+    {
+        "id": "2747dfe38be90bc3",
+        "type": "mqtt in",
+        "z": "6f1084527e070596",
+        "name": "",
+        "topic": "corriente",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "3bdabe9eb9d7a7f5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 400,
+        "y": 1600,
+        "wires": [
+            [
+                "e76ba03d136f6250",
+                "da86614d3bab28fb",
+                "1b1dc3ee75e2cce4"
+            ]
+        ]
+    },
+    {
+        "id": "8df69a822502390e",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 25",
+        "func": "let datos = msg.payload;\n\nlet textoFachero = `\n<b>🔥 ¡ALERTA DE SOBRECARGA! 🔥</b>\n<i>Sistema de Monitoreo IoT</i>\n➖➖➖➖➖➖➖➖➖➖➖➖\n⚠️ <b>Evento:</b> <code>${datos.tipo}</code>\n⚡ <b>Consumo:</b> <b>${datos.corriente} A</b>\n⏱️ <b>Hora:</b> <code>${datos.fecha}</code>\n➖➖➖➖➖➖➖➖➖➖➖➖\n🚨 <i>El registro se ha guardado en la base de datos.</i>\n#AlertaCorriente #ESP32\n`;\n\nmsg.payload = {\n    chatId: 5875939851, // Tu chat ID\n    type: 'message',\n    content: textoFachero,\n    options: { parse_mode: \"HTML\" }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 1540,
+        "wires": [
+            [
+                "2fed1b4776024a1c"
+            ]
+        ]
+    },
+    {
+        "id": "e76ba03d136f6250",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 26",
+        "func": "// --- CONFIGURACIÓN PARA CORRIENTE ---\nconst UMBRAL_MAX_CORRIENTE = 25.0; // Más de 25 Amperios es sobrecarga\nconst LECTURAS_REQUERIDAS =0.02;\nconst TIEMPO_COOLDOWN = 10000;\n\nlet contadorPersistencia = context.get('contadorPersistencia') || 0;\nlet tiempoUltimaAlerta = context.get('tiempoUltimaAlerta') || 0;\n\nlet corriente = parseFloat(msg.payload);\nlet tiempoActual = Date.now();\n\nif (isNaN(corriente)) return null;\n\nif (corriente > UMBRAL_MAX_CORRIENTE) {\n    contadorPersistencia++;\n} else {\n    contadorPersistencia = 0;\n}\n\ncontext.set('contadorPersistencia', contadorPersistencia);\n\nif (contadorPersistencia >= LECTURAS_REQUERIDAS) {\n    if ((tiempoActual - tiempoUltimaAlerta) > TIEMPO_COOLDOWN) {\n        context.set('tiempoUltimaAlerta', tiempoActual);\n        context.set('contadorPersistencia', 0);\n        \n        let fechaFormateada = new Date(tiempoActual).toLocaleString(\"es-AR\");\n        \n        msg.payload = {\n            fecha: fechaFormateada,\n            tipo: \"SOBRECARGA DE CORRIENTE\",\n            corriente: corriente\n        };\n        return msg;\n    }\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 1600,
+        "wires": [
+            [
+                "8df69a822502390e"
+            ]
+        ]
+    },
+    {
+        "id": "da86614d3bab28fb",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 26",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 590,
+        "y": 1800,
+        "wires": []
+    },
+    {
+        "id": "1b1dc3ee75e2cce4",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 27",
+        "func": "let valorCorriente = parseFloat(msg.payload);\n\nif (isNaN(valorCorriente)) return null;\n\n\nmsg.measurement = \"alertas_corriente\";\n\n// Guardamos los datos directamente en el payload (igual que con la puerta y la tensión)\nmsg.payload = {\n    tipo_variable: \"corriente\", // Ejemplo: 'SOBRECORRIENTE'\n    valor: valorCorriente          // El número de Amperios (ej: 15.6)\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 1700,
+        "wires": [
+            [
+                "9e7f5b52ab686cd6"
+            ]
+        ]
+    },
+    {
+        "id": "5bc867a4e7368ff4",
+        "type": "function",
+        "z": "6f1084527e070596",
+        "name": "function 9",
+        "func": "\nif (msg.payload !== \"ABIERTA\" && msg.payload !== \"CERRADA\") {\n    return null;\n}\n\n\nmsg.measurement = \"estado_puerta\";\n\n\nmsg.payload = {\n    estado: msg.payload\n};\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 200,
+        "wires": [
+            [
+                "f22fbf893e411588",
+                "979fc035a4deb20a"
+            ]
+        ]
+    },
+    {
+        "id": "979fc035a4deb20a",
+        "type": "influxdb out",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "InfluxSTR",
+        "measurement": "",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "mi_organizacion",
+        "bucket": "domotica",
+        "x": 900,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "7b9394da1c4cdb43",
+        "type": "influxdb in",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "mi_organizacion",
+        "x": 1120,
+        "y": 680,
+        "wires": [
+            [
+                "8e884ea4a177847f"
+            ]
+        ]
+    },
+    {
+        "id": "30a3f1e44c4ae1b5",
+        "type": "influxdb in",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "mi_organizacion",
+        "x": 1120,
+        "y": 800,
+        "wires": [
+            [
+                "b82fda00709a2d48"
+            ]
+        ]
+    },
+    {
+        "id": "a357bef5ca7ef6f4",
+        "type": "influxdb in",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "mi_organizacion",
+        "x": 1120,
+        "y": 900,
+        "wires": [
+            [
+                "102818e12dc1970f"
+            ]
+        ]
+    },
+    {
+        "id": "422e1430c4ca3eb5",
+        "type": "influxdb in",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "mi_organizacion",
+        "x": 1120,
+        "y": 1000,
+        "wires": [
+            [
+                "e28f6d84bcaf9d9c"
+            ]
+        ]
+    },
+    {
+        "id": "68f0dbd56e5bc737",
+        "type": "influxdb out",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "",
+        "measurement": "alertas_electricas",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "mi_organizacion",
+        "bucket": "domotica",
+        "x": 1140,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "462bac65916713e1",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 910,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "9e7f5b52ab686cd6",
+        "type": "influxdb out",
+        "z": "6f1084527e070596",
+        "influxdb": "0b132eb50f5ebea4",
+        "name": "",
+        "measurement": "alertas_electricas",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "mi_organizacion",
+        "bucket": "domotica",
+        "x": 1140,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "7024c2fd2e6d2702",
+        "type": "mqtt in",
+        "z": "6f1084527e070596",
+        "name": "",
+        "topic": "foco/control",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "3bdabe9eb9d7a7f5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 390,
+        "y": 1940,
+        "wires": [
+            [
+                "de7c593c07657f3d"
+            ]
+        ]
+    },
+    {
+        "id": "de7c593c07657f3d",
+        "type": "debug",
+        "z": "6f1084527e070596",
+        "name": "debug 28",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 1960,
+        "wires": []
     }
 ]

@@ -5,7 +5,7 @@ services:
   nodered:
     image: nodered/node-red:4.1.7
     environment:
-      - TZ=America/Argentina/BuenosAires
+      - TZ=${TZ}
     container_name: nodered
     volumes:
       - ./nodered_data:/data
@@ -25,7 +25,7 @@ services:
     depends_on:
       - nodered
       - adminer
-      
+      - grafana
 
   mysql:
     image: mysql:8.0
@@ -33,12 +33,10 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQLROOTPWD}
-      #MYSQL_ROOT_PASSWORD: iwei4a2o25
-
     expose:
       - 3306
     ports:
-      - "10.35.237.181:3306:3306"
+      - "${MYSQL_BIND_IP}:3306:3306"
      # - "127.0.0.1:3306:3306"
     volumes:
       - ./mysql_data:/var/lib/mysql   
@@ -49,3 +47,62 @@ services:
     expose:
       - 8080
 
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ}
+      - GF_SERVER_ROOT_URL=${GRAFANA_ROOT_URL}
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+      - GF_REVERSE_PROXY_PROTOCOL_HEADER=X-Forwarded-Proto
+      - GF_REVERSE_PROXY_HOST_HEADER=X-Forwarded-Host
+    expose:
+      - 3000 # Solo disponible para otros contenedores (Nginx)
+    volumes:
+      - ./grafana_data:/var/lib/grafana # Persistencia de paneles y configuraciones
+
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  seaweedfs:
+    image: chrislusf/seaweedfs
+    container_name: seaweedfs
+    ports:
+      - "8333:9333"  # Puerto del Master
+      - "8081:8080"  # Puerto de Volumen
+      - "8888:8888"  # El puerto que usa tu Node-RED para ver las fotos
+    volumes:
+      - ./seaweed_data:/data  
+    command: 'server -dir=/data -filer'
+    restart: always
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb_puerta
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=${INFLUXDB_USERNAME}
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUXDB_PASSWORD}
+      - DOCKER_INFLUXDB_INIT_ORG=${INFLUXDB_ORG}
+      - DOCKER_INFLUXDB_INIT_BUCKET=${INFLUXDB_BUCKET}
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUXDB_ADMIN_TOKEN}
+    restart: unless-stopped
+
+volumes:
+  influxdb_data:
+  influxdb_config:

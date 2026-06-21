@@ -1,0 +1,38 @@
+=============== Jun 19, 2026 (UTC) ===============
+00:04:13.363667 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+00:04:13.371692 db@open opening
+00:04:13.372166 version@stat F·[] S·0B[] Sc·[]
+00:04:13.376568 db@janitor F·2 G·0
+00:04:13.376624 db@open done T·4.88125ms
+14:52:50.351081 db@close closing
+14:52:50.351292 db@close done T·207.733µs
+=============== Jun 19, 2026 (UTC) ===============
+14:53:57.893908 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+14:53:57.897375 version@stat F·[] S·0B[] Sc·[]
+14:53:57.897525 db@open opening
+14:53:57.897783 journal@recovery F·1
+14:53:57.898035 journal@recovery recovering @1
+14:53:57.906779 memdb@flush created L0@2 N·1 S·192B "fil...id,v1":"fil...id,v1"
+14:53:57.907315 version@stat F·[1] S·192B[192B] Sc·[0.25]
+14:53:57.921195 db@janitor F·3 G·0
+14:53:57.921280 db@open done T·23.652152ms
+=============== Jun 19, 2026 (UTC) ===============
+15:07:20.423672 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+15:07:20.425985 version@stat F·[1] S·192B[192B] Sc·[0.25]
+15:07:20.426121 db@open opening
+15:07:20.426393 journal@recovery F·1
+15:07:20.426628 journal@recovery recovering @3
+15:07:20.427116 version@stat F·[1] S·192B[192B] Sc·[0.25]
+15:07:20.439839 db@janitor F·3 G·0
+15:07:20.439924 db@open done T·13.709111ms
+21:05:25.549212 db@close closing
+21:05:25.550290 db@close done T·1.071212ms
+=============== Jun 19, 2026 (UTC) ===============
+21:05:53.026225 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+21:05:53.037928 version@stat F·[1] S·192B[192B] Sc·[0.25]
+21:05:53.038049 db@open opening
+21:05:53.038218 journal@recovery F·1
+21:05:53.038367 journal@recovery recovering @5
+21:05:53.038686 version@stat F·[1] S·192B[192B] Sc·[0.25]
+21:05:53.051296 db@janitor F·3 G·0
+21:05:53.051371 db@open done T·13.29346ms
